@@ -64,9 +64,12 @@ def main(
         most_confident_index = np.argmax(
             ct_adata.obsm["azimuth_full_hierarchical_confidence"], axis=1
         )
-        new_obs["most_confident_label"] = np.take(
+        most_confident_label = np.take(
             ct_adata.obsm["azimuth_full_hierarchical_labels"], most_confident_index
         )
+        new_obs["most_confident_label"] = [
+            l.rstrip("|").rsplit("|", 1)[-1] for l in most_confident_label
+        ]
 
         secondary_analysis_adata = anndata.AnnData(
             X=adata.X, var=adata.var, obs=new_obs, obsm=ct_adata.obsm, uns=ct_adata.uns
